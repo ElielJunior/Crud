@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Empresas Parceiras</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Empresas Parceiras</h1>
+    <button onclick="abrirModal()">+ Nova Empresa</button>
+  </header>
+
+  <section class="filtros">
+    <input type="text" id="busca" placeholder="Buscar por nome ou CNPJ..." onkeyup="filtrar()">
+    <select id="filtroStatus" onchange="filtrar()">
+      <option value="">Todos</option>
+      <option value="ativo">Ativo</option>
+      <option value="inativo">Inativo</option>
+    </select>
+  </section>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>CNPJ</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="tabela"></tbody>
+  </table>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h2 id="tituloModal">Nova Empresa</h2>
+
+      <input type="hidden" id="id">
+
+      <input type="text" id="nome" placeholder="Nome da empresa">
+      <input type="text" id="cnpj" placeholder="CNPJ">
+      <input type="email" id="email" placeholder="Email">
+      <input type="text" id="telefone" placeholder="Telefone">
+      <input type="text" id="endereco" placeholder="Endereço">
+
+      <select id="status">
+        <option value="ativo">Ativo</option>
+        <option value="inativo">Inativo</option>
+      </select>
+
+      <div class="botoes">
+        <button onclick="salvar()">Salvar</button>
+        <button onclick="fecharModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
